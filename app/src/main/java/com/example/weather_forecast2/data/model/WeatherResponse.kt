@@ -25,6 +25,6 @@ data class WeatherList(
 
 data class Weather(
     @SerializedName("Type") val type: String,
-    @SerializedName("Data") val data: String,
+    @SerializedName("Date") val date: String,
     @SerializedName("Rainfall") val rainfall: Double
 )
