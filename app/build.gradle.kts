@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -10,14 +12,22 @@ android {
         }
     }
 
+    val localProperties = Properties()
+    localProperties.load(rootProject.file("local.properties").inputStream())
+
     defaultConfig {
         applicationId = "com.example.weather_forecast2"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "YAHOO_API_ID", "\"${localProperties["YAHOO_APP_ID"]}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
