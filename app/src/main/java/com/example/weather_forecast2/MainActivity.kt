@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
                         binding.textView.text = result
                     }
                     is WeatherUiState.Error -> {
-                        binding.textView.text = "Error occurred"
+                        binding.textView.text = "エラーが発生しました : ${uiState.message}"
                     }
                 }
             }

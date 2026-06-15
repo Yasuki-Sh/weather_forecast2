@@ -8,7 +8,7 @@ interface WeatherApiService {
     @GET("weather/V1/place")
     suspend fun getWeather(
         @Query("coordinates") coordinates: String,
-        @Query("output") output: String = "JSON",
+        @Query("output") output: String = "json",
         @Query("appid") appId: String,
     ): WeatherResponse
 }

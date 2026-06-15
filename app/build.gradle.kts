@@ -60,9 +60,14 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
+    //okHttp3
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
     // Coroutine
-    implementation("kotlinx-coroutines-android:1.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }
