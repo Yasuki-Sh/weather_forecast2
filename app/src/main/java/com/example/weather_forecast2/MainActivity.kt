@@ -32,7 +32,11 @@ class MainActivity : AppCompatActivity() {
                     }
                     is WeatherUiState.Success -> {
                         val result = uiState.weatherList.joinToString("\n") { weather ->
-                            "${weather.date} : ${weather.rainfall}"
+                            val type = if (weather.type == "observation") "実況" else "予報"
+                            val date = weather.date.let {
+                                "${it.substring(0, 4)}年${it.substring(4, 6)}月${it.substring(6, 8)}日 ${it.substring(8, 10)}:${it.substring(10, 12)}"
+                            }
+                            "$type $date : ${weather.rainfall}mm"
                         }
                         binding.textView.text = result
                     }
